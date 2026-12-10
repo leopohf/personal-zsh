@@ -228,6 +228,7 @@ This configuration relies on **Nerd Font Symbols** to display icons for the OS, 
 The `install.sh` script automatically installs the necessary fonts:
 - **macOS**: Installed to `~/Library/Fonts`.
 - **Linux**: Installed to `~/.local/share/fonts`.
+- **macOS + Homebrew**: also installs the full **JetBrainsMono Nerd Font** (`font-jetbrains-mono-nerd-font` cask) for Terminal.app.
 
 > **Note for Linux**: We have disabled the automatic `fontconfig` rule because it can make some fonts appear thicker or in bold. We recommend manual configuration in your terminal settings (see below).
 
@@ -247,6 +248,16 @@ Ghostty usually detects the symbols font automatically. If it doesn't, add it to
 font-family = "Your Main Font"
 font-family = "Symbols Nerd Font Mono"
 ```
+
+#### Terminal.app (macOS)
+Terminal.app cannot use a symbols-only font as a fallback, so icons and rounded caps show as `?` or boxes. Use a full Nerd Font as the main font:
+1. Open **Settings** > **Profiles** > your profile > **Text** > **Font** > **Change**.
+2. Select **JetBrainsMono Nerd Font Mono** (installed by `install.sh`).
+
+#### Windows Terminal (WSL)
+Windows Terminal draws the text with fonts installed on **Windows**, not inside WSL, so `install.sh` cannot install them for it. If you see `?` or boxes:
+1. Install a Nerd Font on Windows, e.g. `winget install DEVCOM.JetBrainsMonoNerdFont` (or download it from [nerdfonts.com](https://www.nerdfonts.com)).
+2. Open **Settings** > your profile > **Appearance** > **Font face** and select **JetBrainsMono Nerd Font Mono**.
 
 #### iTerm2 (macOS)
 1. Open **Settings** > **Profiles** > **Text**.
