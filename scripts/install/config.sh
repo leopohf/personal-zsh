@@ -171,6 +171,16 @@ install_fonts() {
         FONT_DIR="$HOME/.local/share/fonts"
     fi
 
+    # Terminal.app cannot use the symbols-only font as a fallback: it needs a full Nerd Font as its main font.
+    if [ "$IS_MACOS" = true ] && command -v brew &> /dev/null \
+        && ! compgen -G "$FONT_DIR/JetBrainsMonoNerdFont*" > /dev/null; then
+        if brew install --cask font-jetbrains-mono-nerd-font; then
+            SUMMARY_SUCCESS+=("JetBrainsMono Nerd Font")
+        else
+            SUMMARY_FAILED+=("JetBrainsMono Nerd Font")
+        fi
+    fi
+
     if [ -f "$FONT_DIR/SymbolsNerdFont-Regular.ttf" ]; then
         log_info "Nerd Fonts are already installed."
         SUMMARY_SUCCESS+=("Nerd Fonts")

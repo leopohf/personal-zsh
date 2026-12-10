@@ -129,3 +129,22 @@ teardown() {
     run ls "$CONFIG_DEST"/backups/starship.toml.bak.*
     assert_failure
 }
+
+@test "install_fonts installs JetBrainsMono Nerd Font cask on macOS" {
+    export IS_MACOS=true
+    mkdir -p "$HOME/Library/Fonts"
+    touch "$HOME/Library/Fonts/SymbolsNerdFont-Regular.ttf"
+    printf '#!/bin/bash\necho "$*" >> "%s"\n' "$BATS_TMPDIR/brew_args" > "$MOCK_BIN_DIR/brew"
+    chmod +x "$MOCK_BIN_DIR/brew"
+    rm -f "$BATS_TMPDIR/brew_args"
+
+    install_fonts
+    grep -q "install --cask font-jetbrains-mono-nerd-font" "$BATS_TMPDIR/brew_args"
+
+    # already installed: brew is not called again
+    rm -f "$BATS_TMPDIR/brew_args"
+    touch "$HOME/Library/Fonts/JetBrainsMonoNerdFontMono-Regular.ttf"
+    install_fonts
+    [ ! -e "$BATS_TMPDIR/brew_args" ]
+    rm -f "$MOCK_BIN_DIR/brew"
+}
