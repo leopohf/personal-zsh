@@ -10,3 +10,4 @@ tests/helpers/bin/
 .claude/settings.local.json
 .claude/*.local.*
 CLAUDE.local.md
+.pnpm-store/
