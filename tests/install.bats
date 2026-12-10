@@ -31,6 +31,7 @@ setup() {
     export ENABLE_AZURE=false
     export ENABLE_NG=false
     export ENABLE_GOLANG=false
+    export ENABLE_TMUX=false
     export ENABLE_FZF=false
     export ENABLE_EXTRACT=false
     export ENABLE_WD=false

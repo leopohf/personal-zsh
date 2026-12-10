@@ -80,6 +80,7 @@ select_features() {
         fi
     fi
     confirm_feature "GOLANG" "Go Language" && { SELECTED_OMZ_PLUGINS="$SELECTED_OMZ_PLUGINS golang"; BREW_DEPS="$BREW_DEPS go"; }
+    confirm_feature "TMUX" "tmux (terminal multiplexer)" && { SELECTED_OMZ_PLUGINS="$SELECTED_OMZ_PLUGINS tmux"; BREW_DEPS="$BREW_DEPS tmux"; }
     confirm_feature "FZF" "Fzf (Fuzzy Finder)" && add_brew_dep fzf
     confirm_feature "EXTRACT" "Extract Utility" && SELECTED_OMZ_PLUGINS="$SELECTED_OMZ_PLUGINS extract"
     confirm_feature "WD" "Warp Directory (wd)" && { SELECTED_OMZ_PLUGINS="$SELECTED_OMZ_PLUGINS wd"; SELECTED_CONFIG_FILES="$SELECTED_CONFIG_FILES wd.zsh"; }
