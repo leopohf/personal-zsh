@@ -3,7 +3,7 @@
 This repository contains a portable, modular Zsh configuration based on **Oh My Zsh** and the fast, cross-shell **Starship** prompt with the **Gruvbox Rainbow** preset.
 
 ## Features
-- **Granular Installation**: Choose exactly which tools and plugins to install (Git, Git LFS, GitHub CLI, Node, pnpm, Bun, Docker, AWS, Azure, Angular, Go, Maven, etc.) independently via an interactive menu.
+- **Granular Installation**: Choose exactly which tools and plugins to install (Git, Git LFS, GitHub CLI, Node, pnpm, Bun, Docker, AWS, Azure, Angular, Go, Maven, tmux, etc.) independently via an interactive menu.
 - **Enhanced Terminal Experience**: Includes pre-configured support for **Zsh Autosuggestions**, **Syntax Highlighting**, and **Fzf** (Fuzzy Finder). Fzf key bindings (Ctrl-R history, Ctrl-T files, Alt-C dirs) load via `fzf --zsh` on macOS and Linux, with a fallback for older apt packages. Press **Esc Esc** to add or remove `sudo` at the start of the command (Oh My Zsh `sudo` plugin).
 - **Homebrew Integration**: Automatically installs missing CLI tools using Homebrew for a seamless setup.
 - **Modular Structure**: Configuration is split into specialized subdirectories. Only the configurations for selected features are deployed.
@@ -13,7 +13,7 @@ This repository contains a portable, modular Zsh configuration based on **Oh My 
 - **Antigravity CLI Status Line** (optional): An [Antigravity CLI](https://antigravity.google/docs/cli/statusline) (`agy`) status line with the same Starship Gruvbox Rainbow layout, showing account quota usage (`5h`/`wk` bar, yellow), the model name (orange) and its reasoning effort level (red). See [Antigravity CLI Status Line](#antigravity-cli-status-line).
 - **Java Management**: Integrated [SDKMAN!](https://sdkman.io/) with automatic version switching.
 - **Angular CLI**: Tab completion comes from the Oh My Zsh `ng` plugin, which only calls `ng` when you press Tab (no startup cost).
-- **Utility Tools**: Includes handy utilities like **Extract** (the Oh My Zsh `extract` plugin: one command for `.zip`, `.tar.*`, `.xz`, `.zst`, `.7z`, `.rar`, `.deb` and more) and **Warp Directory (wd)** for quick navigation.
+- **Utility Tools**: Includes handy utilities like **Extract** (the Oh My Zsh `extract` plugin: one command for `.zip`, `.tar.*`, `.xz`, `.zst`, `.7z`, `.rar`, `.deb` and more), **Warp Directory (wd)** for quick navigation, and **tmux** (installed with Homebrew; the Oh My Zsh `tmux` plugin adds aliases like `ta`, `ts`, `tl`, `tksv`).
 
 ## Mandatory Dependencies
 

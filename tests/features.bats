@@ -48,6 +48,7 @@ setup() {
     export ENABLE_AZURE=false
     export ENABLE_NG=false
     export ENABLE_GOLANG=false
+    export ENABLE_TMUX=false
     export ENABLE_FZF=true
     export ENABLE_EXTRACT=false
     export ENABLE_WD=false
@@ -84,6 +85,7 @@ setup() {
     export ENABLE_AZURE=false
     export ENABLE_NG=false
     export ENABLE_GOLANG=false
+    export ENABLE_TMUX=false
     export ENABLE_FZF=false
     export ENABLE_EXTRACT=false
     export ENABLE_WD=false
@@ -107,7 +109,7 @@ setup() {
 
 
 @test "select_features with AWS should add fzf once (awsp needs it)" {
-    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AZURE NG GOLANG EXTRACT WD GIT_LFS CLAUDE_STATUSLINE ANTIGRAVITY_STATUSLINE; do
+    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AZURE NG GOLANG TMUX EXTRACT WD GIT_LFS CLAUDE_STATUSLINE ANTIGRAVITY_STATUSLINE; do
         export "ENABLE_$f=false"
     done
     export ENABLE_AWS=true ENABLE_FZF=true
@@ -123,7 +125,7 @@ setup() {
 }
 
 @test "select_features with CLAUDE_STATUSLINE enabled should set INSTALL_CLAUDE_STATUSLINE and add jq" {
-    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AWS AZURE NG GOLANG FZF EXTRACT WD GIT_LFS ANTIGRAVITY_STATUSLINE; do
+    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AWS AZURE NG GOLANG TMUX FZF EXTRACT WD GIT_LFS ANTIGRAVITY_STATUSLINE; do
         export "ENABLE_$f=false"
     done
     export ENABLE_CLAUDE_STATUSLINE=true
@@ -135,7 +137,7 @@ setup() {
 }
 
 @test "select_features with CLAUDE_STATUSLINE disabled should not install it or add jq" {
-    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AWS AZURE NG GOLANG FZF EXTRACT WD GIT_LFS CLAUDE_STATUSLINE ANTIGRAVITY_STATUSLINE; do
+    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AWS AZURE NG GOLANG TMUX FZF EXTRACT WD GIT_LFS CLAUDE_STATUSLINE ANTIGRAVITY_STATUSLINE; do
         export "ENABLE_$f=false"
     done
     mock_command "git" "mock git"
@@ -147,7 +149,7 @@ setup() {
 }
 
 @test "select_features with ANTIGRAVITY_STATUSLINE enabled should set INSTALL_ANTIGRAVITY_STATUSLINE and add jq once" {
-    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AWS AZURE NG GOLANG FZF EXTRACT WD GIT_LFS; do
+    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AWS AZURE NG GOLANG TMUX FZF EXTRACT WD GIT_LFS; do
         export "ENABLE_$f=false"
     done
     export ENABLE_CLAUDE_STATUSLINE=true ENABLE_ANTIGRAVITY_STATUSLINE=true
@@ -159,7 +161,7 @@ setup() {
 }
 
 @test "select_features should add zsh to BREW_DEPS when zsh is missing" {
-    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AWS AZURE NG GOLANG FZF EXTRACT WD GIT_LFS CLAUDE_STATUSLINE ANTIGRAVITY_STATUSLINE; do
+    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AWS AZURE NG GOLANG TMUX FZF EXTRACT WD GIT_LFS CLAUDE_STATUSLINE ANTIGRAVITY_STATUSLINE; do
         export "ENABLE_$f=false"
     done
     mock_command "git" "mock git"
@@ -167,4 +169,16 @@ setup() {
 
     select_features > /dev/null || true
     [[ " $BREW_DEPS " == *" zsh "* ]]
+}
+
+@test "select_features with TMUX enabled should add tmux to BREW_DEPS and the OMZ plugin" {
+    for f in AUTOSUGGEST HIGHLIGHT GH FNM PNPM BUN DOCKER DOCKER_COMPOSE SDKMAN MAVEN AWS AZURE NG GOLANG FZF EXTRACT WD GIT_LFS CLAUDE_STATUSLINE ANTIGRAVITY_STATUSLINE; do
+        export "ENABLE_$f=false"
+    done
+    export ENABLE_TMUX=true
+    mock_command "git" "mock git"
+
+    select_features > /dev/null || true
+    [[ " $BREW_DEPS " == *" tmux "* ]]
+    [[ " $SELECTED_OMZ_PLUGINS " == *" tmux "* ]]
 }
