@@ -125,3 +125,11 @@ teardown() {
     assert_success
     assert_output --partial "Installing Starship prompt"
 }
+
+@test "zshrc.template sources brew.zsh once, before oh-my-zsh.sh" {
+    local brew_line omz_line
+    brew_line=$(grep -n 'source "$HOME/.zsh_config/brew.zsh"' "$REPO_DIR/zshrc.template" | cut -d: -f1)
+    omz_line=$(grep -n '^source $ZSH/oh-my-zsh.sh' "$REPO_DIR/zshrc.template" | cut -d: -f1)
+    [ -n "$brew_line" ] && [ "$brew_line" -lt "$omz_line" ]
+    grep -q '\*/brew.zsh ]] && continue' "$REPO_DIR/zshrc.template"
+}

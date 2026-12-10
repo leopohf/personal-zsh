@@ -72,6 +72,9 @@ ZSH_THEME=""
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(_DYNAMIC_PLUGINS_)
 
+# Homebrew on PATH before OMZ: plugins like tmux check for their binary at load time.
+[[ -s "$HOME/.zsh_config/brew.zsh" ]] && source "$HOME/.zsh_config/brew.zsh"
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -106,6 +109,7 @@ source $ZSH/oh-my-zsh.sh
 # Load modular configuration files
 if [ -d "$HOME/.zsh_config" ]; then
   for config_file in "$HOME"/.zsh_config/*.zsh; do
+    [[ "$config_file" == */brew.zsh ]] && continue  # already sourced before OMZ
     [ -f "$config_file" ] && source "$config_file"
   done
 fi
