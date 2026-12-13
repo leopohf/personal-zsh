@@ -260,9 +260,11 @@ Windows Terminal draws the text with fonts installed on **Windows**, not inside 
 2. Open **Settings** > your profile > **Appearance** > **Font face** and select **JetBrainsMono Nerd Font Mono**.
 
 #### iTerm2 (macOS)
-1. Open **Settings** > **Profiles** > **Text**.
-2. Check **Use a different font for non-ASCII text**.
-3. Select **Symbols Nerd Font Mono**.
+iTerm2 keeps its default font (Monaco) after `install.sh`, so icons and powerline arrows show as `?` until you pick a Nerd Font. Open **Settings** (`⌘,`) > **Profiles** > your profile > **Text**, then either:
+- **Font**: select **JetBrainsMono Nerd Font Mono** (installed by `install.sh`), or
+- keep your font, check **Use a different font for non-ASCII text** and select **Symbols Nerd Font Mono** as **Non-ASCII Font**.
+
+The change applies immediately, no restart needed.
 
 #### Other Terminals (Alacritty, Kitty)
 Most modern terminals will pick up the font automatically if it's installed in the system. If you see boxes, ensure the font is correctly named `Symbols Nerd Font Mono` in your configuration file.
